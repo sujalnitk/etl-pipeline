@@ -19,6 +19,8 @@ graph TD
     Downloader(S3 Downloader<br>extract.s3_downloader)
     Loader(MySQL Loader<br>load.mysql_loader)
     Transformer(SQL Transformer<br>transform.transformer)
+    API(Flask API Layer<br>api/app.py)
+    Client[Downstream Apps<br>Dashboard/Bot]
 
     %% Flow/Relationships
     Orchestrator -->|1. Triggers Polling| Downloader
@@ -37,6 +39,9 @@ graph TD
     Transformer -->|Reads from Staging| MySQLStg
     Transformer -->|Executes Sequentially<br>transform/sql/*.sql| MySQLCore
     MySQLStg --> MySQLCore
+
+    API -->|Reads Data & Logs| MySQLCore
+    Client -->|HTTP GET Requests| API
 ```
 
 ## Data Flow Description
